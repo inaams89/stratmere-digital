@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://stratmeredigital.co.uk',
+  site: 'https://www.stratmeredigital.co.uk',
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },

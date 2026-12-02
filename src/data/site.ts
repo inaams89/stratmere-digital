@@ -3,7 +3,7 @@
 export const site = {
   name: 'Stratmere Digital',
   legalName: 'Stratmere Digital Ltd',
-  url: 'https://stratmeredigital.co.uk',
+  url: 'https://www.stratmeredigital.co.uk',
   email: '[EMAIL]',
   phone: '[PHONE]',
   address: '[ADDRESS]',
