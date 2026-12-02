@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/ui/Icon.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
+import { site, has } from '../data/site';
 
 const values = [
   { icon: 'heart', title: 'Honesty first', text: "We'll tell you what will genuinely help your business, even if it means a smaller invoice." },
@@ -35,6 +36,7 @@ const sectors = ['Trades and home services', 'Professional services (accountants
     </div>
   </section>
 
+  {has(site.founderName) && (
   <section aria-labelledby="founder-heading" class="section bg-silver-100">
     <div class="container-x grid items-center gap-12 md:grid-cols-[320px_1fr]">
       <!-- [PHOTO: founder headshot, square, 600×600]. Replace this placeholder with <Image> from astro:assets. -->
@@ -43,11 +45,12 @@ const sectors = ['Trades and home services', 'Professional services (accountants
       </div>
       <div>
         <h2 id="founder-heading">Meet the founder</h2>
-        <p class="mt-5 font-heading text-xl font-bold text-navy-800">[FOUNDER NAME], Founder</p>
-        <p class="prose-w mt-3">[FOUNDER BIO: 2 to 3 sentences on background, experience and what drives you.]</p>
+        <p class="mt-5 font-heading text-xl font-bold text-navy-800">{site.founderName}, Founder</p>
+        {has(site.founderBio) && <p class="prose-w mt-3">{site.founderBio}</p>}
       </div>
     </div>
   </section>
+  )}
 
   <section aria-labelledby="values-heading" class="section">
     <div class="container-x">

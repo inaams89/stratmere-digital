@@ -12,7 +12,9 @@ export const site = {
   country: 'GB',
   areaServed: 'United Kingdom',
   companyNumber: '[NUMBER]',
-  bookingUrl: '/contact',
+  founderName: '[FOUNDER NAME]',
+  founderBio: '[FOUNDER BIO]',
+  bookingUrl: '[BOOKING LINK]',
   hours: 'Mon–Fri, 9am–5:30pm',
   hoursLong: 'Monday to Friday, 9am to 5:30pm',
   socials: [] as { label: string; href: string }[],
@@ -23,6 +25,8 @@ export const site = {
 };
 
 export const isPlaceholder = (v: string) => /^\[.*\]$/.test(v.trim());
+/** True when a value has been filled in (not empty and not a [PLACEHOLDER]). */
+export const has = (v?: string) => !!v && !isPlaceholder(v);
 
 export const nav = [
   { label: 'Services', href: '/services' },

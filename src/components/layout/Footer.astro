@@ -1,6 +1,6 @@
 ---
 import Logo from '../ui/Logo.astro';
-import { site } from '../../data/site';
+import { site, has } from '../../data/site';
 const year = new Date().getFullYear();
 const services = [
   { label: 'Websites', href: '/services#build' }, { label: 'SEO', href: '/services#seo' },
@@ -29,8 +29,9 @@ const company = [
     <div>
       <h2 class="!text-base !font-bold !text-white">Get in touch</h2>
       <ul class="mt-4 space-y-2 text-[0.95rem]">
-        <li>{site.phone}</li>
-        <li>{site.email}</li>
+        {has(site.phone) && <li><a class="hover:text-white" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>}
+        {has(site.email) && <li><a class="hover:text-white" href={`mailto:${site.email}`}>{site.email}</a></li>}
+        {!has(site.email) && <li><a class="hover:text-white" href="/contact">Send us a message</a></li>}
         <li>Manchester, serving the whole UK</li>
         <li>{site.hours}</li>
       </ul>
@@ -41,7 +42,7 @@ const company = [
   </div>
   <div class="border-t border-white/10">
     <div class="container-x flex flex-col gap-2 py-6 text-sm md:flex-row md:justify-between">
-      <p>© {year} {site.legalName}. Registered in England and Wales. Company No. {site.companyNumber}.</p>
+      <p>© {year} {has(site.companyNumber) ? `${site.legalName}. Registered in England and Wales. Company No. ${site.companyNumber}.` : `${site.name}. All rights reserved.`}</p>
       <p class="flex gap-4"><a href="/privacy" class="hover:text-white">Privacy Policy</a><a href="/cookies" class="hover:text-white">Cookie Policy</a></p>
     </div>
   </div>

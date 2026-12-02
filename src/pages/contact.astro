@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/ui/Icon.astro';
 import ContactForm from '../components/sections/ContactForm.astro';
-import { site } from '../data/site';
+import { site, has } from '../data/site';
 const next = [
   { title: 'We reply within one working day', text: 'a real person, not a bot.' },
   { title: 'Free 30-minute call', text: 'we learn about your goals and spot quick wins.' },
@@ -33,13 +33,19 @@ const next = [
       <aside class="space-y-6" aria-label="Contact details">
         <div class="hero-bg on-navy rounded-2xl p-8 text-white">
           <h2 class="!text-2xl !text-white">Book a free call</h2>
-          <p class="mt-2 text-blue-100">Pick a time that suits you for a no-obligation 30-minute chat.</p>
-          <a href={site.bookingUrl} class="btn btn-primary mt-6 w-full">Choose a time</a>
+          {has(site.bookingUrl) ? (
+            <>
+              <p class="mt-2 text-blue-100">Pick a time that suits you for a no-obligation 30-minute chat.</p>
+              <a href={site.bookingUrl} class="btn btn-primary mt-6 w-full">Choose a time</a>
+            </>
+          ) : (
+            <p class="mt-2 text-blue-100">Send us a message with the form and we'll arrange a no-obligation 30-minute call at a time that suits you.</p>
+          )}
         </div>
         <div class="card">
           <ul class="space-y-5">
-            <li class="flex gap-4"><Icon name="mail" class="mt-1 shrink-0 text-blue-600" /><div><h3 class="!text-base">Email</h3><p>{site.email}</p></div></li>
-            <li class="flex gap-4"><Icon name="phone" class="mt-1 shrink-0 text-blue-600" /><div><h3 class="!text-base">Phone</h3><p>{site.phone}</p></div></li>
+            {has(site.email) && <li class="flex gap-4"><Icon name="mail" class="mt-1 shrink-0 text-blue-600" /><div><h3 class="!text-base">Email</h3><p><a class="text-blue-600 underline underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a></p></div></li>}
+            {has(site.phone) && <li class="flex gap-4"><Icon name="phone" class="mt-1 shrink-0 text-blue-600" /><div><h3 class="!text-base">Phone</h3><p><a class="text-blue-600 underline underline-offset-4" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p></div></li>}
             <li class="flex gap-4"><Icon name="pin" class="mt-1 shrink-0 text-blue-600" /><div><h3 class="!text-base">Where we are</h3><p>Based in Manchester, working with businesses across the UK.</p></div></li>
             <li class="flex gap-4"><Icon name="clock" class="mt-1 shrink-0 text-blue-600" /><div><h3 class="!text-base">Hours</h3><p>{site.hoursLong}</p></div></li>
           </ul>
