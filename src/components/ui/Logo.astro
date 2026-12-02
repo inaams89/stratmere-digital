@@ -1,0 +1,10 @@
+---
+interface Props { light?: boolean }
+const { light = false } = Astro.props;
+---
+<a href="/" class="inline-flex min-h-11 items-center gap-2" aria-label="Stratmere Digital home">
+  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect width="14" height="14" rx="2" fill="#EB2226" /></svg>
+  <span class={`font-heading text-xl font-extrabold tracking-tight ${light ? 'text-white' : 'text-navy-800'}`}>
+    Stratmere<span class={light ? 'text-blue-100' : 'text-blue-600'}> Digital</span>
+  </span>
+</a>

@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page not found | Stratmere Digital" description="The page you're looking for doesn't exist or has moved." noindex cta={false}>
+  <section aria-labelledby="hero-heading" class="hero-bg on-navy">
+    <div class="container-x flex min-h-[60vh] flex-col items-start justify-center py-24">
+      <p class="eyebrow mb-6">404</p>
+      <h1 id="hero-heading" class="max-w-3xl !text-white">This page has taken an unexpected detour</h1>
+      <p class="mt-6 text-lg text-blue-100">The page you're looking for doesn't exist or has moved.</p>
+      <div class="mt-9 flex flex-col gap-4 sm:flex-row">
+        <a href="/" class="btn btn-primary">Go to homepage</a>
+        <a href="/services" class="btn btn-outline-light">View services</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

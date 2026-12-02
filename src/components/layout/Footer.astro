@@ -1,0 +1,49 @@
+---
+import Logo from '../ui/Logo.astro';
+import { site, has } from '../../data/site';
+const year = new Date().getFullYear();
+const services = [
+  { label: 'Websites', href: '/services#build' }, { label: 'SEO', href: '/services#seo' },
+  { label: 'Paid ads', href: '/services#ads' }, { label: 'AI automation', href: '/services#automate' },
+  { label: 'Care plans', href: '/services#care-plans' },
+];
+const company = [
+  { label: 'About', href: '/about' }, { label: 'Contact', href: '/contact' },
+  { label: 'Privacy', href: '/privacy' }, { label: 'Cookies', href: '/cookies' },
+];
+---
+<footer class="on-navy bg-navy-900 text-silver-300">
+  <div class="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+    <div>
+      <Logo light />
+      <p class="mt-4 max-w-sm text-[0.95rem]">{site.footerBlurb}</p>
+    </div>
+    <div>
+      <h2 class="!text-base !font-bold !text-white">Services</h2>
+      <ul class="mt-4 space-y-2 text-[0.95rem]">{services.map((l) => <li><a class="hover:text-white" href={l.href}>{l.label}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2 class="!text-base !font-bold !text-white">Company</h2>
+      <ul class="mt-4 space-y-2 text-[0.95rem]">{company.map((l) => <li><a class="hover:text-white" href={l.href}>{l.label}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2 class="!text-base !font-bold !text-white">Get in touch</h2>
+      <ul class="mt-4 space-y-2 text-[0.95rem]">
+        {has(site.phone) && <li><a class="hover:text-white" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>}
+        {has(site.email) && <li><a class="hover:text-white" href={`mailto:${site.email}`}>{site.email}</a></li>}
+        {!has(site.email) && <li><a class="hover:text-white" href="/contact">Send us a message</a></li>}
+        <li>Manchester, serving the whole UK</li>
+        <li>{site.hours}</li>
+      </ul>
+      {site.socials.length > 0 && (
+        <ul class="mt-4 flex gap-4">{site.socials.map((s) => <li><a href={s.href} class="hover:text-white" rel="me noopener">{s.label}</a></li>)}</ul>
+      )}
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="container-x flex flex-col gap-2 py-6 text-sm md:flex-row md:justify-between">
+      <p>© {year} {has(site.companyNumber) ? `${site.legalName}. Registered in England and Wales. Company No. ${site.companyNumber}.` : `${site.name}. All rights reserved.`}</p>
+      <p class="flex gap-4"><a href="/privacy" class="hover:text-white">Privacy Policy</a><a href="/cookies" class="hover:text-white">Cookie Policy</a></p>
+    </div>
+  </div>
+</footer>

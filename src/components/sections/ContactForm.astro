@@ -1,0 +1,90 @@
+---
+import { site, has } from '../../data/site';
+interface Props { formName?: string }
+const { formName = 'contact' } = Astro.props;
+const envHook = import.meta.env.PUBLIC_N8N_WEBHOOK_URL ?? '';
+// Webhook mode needs a real URL. Otherwise fall back to opening the visitor's email app (needs site.email).
+const webhook = /^https:\/\/(?!\[)/.test(envHook) ? envHook : '';
+const mailto = !webhook && has(site.email) ? site.email : '';
+const mode = webhook ? 'webhook' : mailto ? 'mailto' : 'none';
+const errorMsg = has(site.email) ? `Sorry, something went wrong. Please email us at ${site.email} or try again.` : 'Sorry, something went wrong. Please try again in a moment.';
+const services = ['Website design and build', 'Landing pages and CRO', 'E-commerce', 'SEO and local SEO', 'Google and Meta ads', 'Content and social', 'AI and workflow automation', 'AI chatbot or receptionist', 'Email automation', 'Website care plan', 'Analytics and reporting', 'Not sure yet'];
+const budgets = ['Under £1,000', '£1,000 to £3,000', '£3,000 to £7,500', '£7,500+', 'Monthly retainer', 'Not sure'];
+const input = 'mt-2 block w-full min-h-12 rounded-xl border border-silver-300 bg-white px-4 py-3 text-navy-900 placeholder:text-slate-600/60 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/30 aria-[invalid=true]:border-red-600';
+const label = 'block text-sm font-semibold text-navy-800';
+---
+{mode === 'none' ? (
+  <div class="rounded-2xl border-l-4 border-blue-600 bg-blue-100 p-6">
+    <p class="font-semibold text-navy-800">Our online enquiry form is opening soon.</p>
+    <p class="mt-2">Please check back shortly. We'd love to hear about your business.</p>
+  </div>
+) : (
+<form id="lead-form" action={webhook || `mailto:${mailto}`} method="POST" enctype={mode === 'mailto' ? 'text/plain' : undefined} novalidate data-mode={mode} data-webhook={webhook} data-mailto={mailto} class="space-y-5" data-error={errorMsg}>
+  <input type="hidden" name="form_name" value={formName} />
+  <input type="hidden" name="page" value="" />
+  {['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'referrer', 'submitted_at'].map((n) => <input type="hidden" name={n} value="" />)}
+  <div class="absolute -left-[9999px]" aria-hidden="true">
+    <label for="company_url">Leave this empty</label>
+    <input id="company_url" name="company_url" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div><label class={label} for="name">Name <span aria-hidden="true" class="text-red-700">*</span></label><input class={input} id="name" name="name" autocomplete="name" required aria-describedby="name-err" /><p id="name-err" class="mt-1 hidden text-sm text-red-700">Please tell us your name.</p></div>
+    <div><label class={label} for="email">Email <span aria-hidden="true" class="text-red-700">*</span></label><input class={input} id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err" /><p id="email-err" class="mt-1 hidden text-sm text-red-700">Please enter a valid email address.</p></div>
+    <div><label class={label} for="phone">Phone</label><input class={input} id="phone" name="phone" type="tel" autocomplete="tel" /></div>
+    <div><label class={label} for="company">Company</label><input class={input} id="company" name="company" autocomplete="organization" /></div>
+  </div>
+  <div><label class={label} for="website">Website</label><input class={input} id="website" name="website" type="url" placeholder="https://" aria-describedby="website-err" /><p id="website-err" class="mt-1 hidden text-sm text-red-700">Please enter a full web address starting with https://</p></div>
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div><label class={label} for="service">What do you need help with? <span aria-hidden="true" class="text-red-700">*</span></label>
+      <select class={input} id="service" name="service" required aria-describedby="service-err"><option value="">Choose a service</option>{services.map((s) => <option>{s}</option>)}</select>
+      <p id="service-err" class="mt-1 hidden text-sm text-red-700">Please choose an option.</p></div>
+    <div><label class={label} for="budget">Budget</label>
+      <select class={input} id="budget" name="budget"><option value="">Choose a range</option>{budgets.map((b) => <option>{b}</option>)}</select></div>
+  </div>
+  <div><label class={label} for="message">Your message <span aria-hidden="true" class="text-red-700">*</span></label><textarea class={`${input} min-h-36`} id="message" name="message" rows="5" required minlength="20" aria-describedby="message-err"></textarea><p id="message-err" class="mt-1 hidden text-sm text-red-700">Please write at least 20 characters so we can help.</p></div>
+  <div>
+    <label class="flex items-start gap-3 text-[0.95rem]"><input class="mt-1 h-5 w-5 shrink-0 accent-blue-600" type="checkbox" id="consent" name="consent" value="true" required aria-describedby="consent-err" /><span>I agree to Stratmere Digital contacting me about my enquiry. See our <a class="font-semibold text-blue-600 underline" href="/privacy">Privacy Policy</a>.</span></label>
+    <p id="consent-err" class="mt-1 hidden text-sm text-red-700">Please tick the box so we can reply to you.</p>
+  </div>
+  <div>
+    <button type="submit" class="btn btn-primary w-full sm:w-auto">Send my enquiry</button>
+    {mode === 'mailto' && <p class="mt-3 text-sm">This opens your email app with your message ready to send.</p>}
+    <p class="mt-3 text-sm">We'll never share your details. Read our <a class="underline" href="/privacy">Privacy Policy</a>.</p>
+    <p id="form-status" role="status" aria-live="polite" class="mt-3 text-[0.95rem] font-semibold text-red-700"></p>
+  </div>
+</form>
+)}
+<script is:inline>
+(() => {
+  const f = document.getElementById('lead-form'); if (!f) return;
+  const q = new URLSearchParams(location.search), S = sessionStorage, U = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
+  try { U.forEach((k) => { if (q.get(k) && !S.getItem(k)) S.setItem(k, q.get(k)); }); if (!S.getItem('referrer')) S.setItem('referrer', document.referrer); } catch (e) {}
+  const pre = { automation: 'AI and workflow automation', chatbot: 'AI chatbot or receptionist', seo: 'SEO and local SEO', website: 'Website design and build' }[q.get('service')];
+  if (pre) f.service.value = pre;
+  const btn = f.querySelector('button[type=submit]'), st = document.getElementById('form-status');
+  const check = (el) => { const ok = el.checkValidity(); el.setAttribute('aria-invalid', String(!ok)); const m = document.getElementById(el.id + '-err'); if (m) m.classList.toggle('hidden', ok); return ok; };
+  f.querySelectorAll('[aria-describedby]').forEach((el) => el.addEventListener('blur', () => check(el)));
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const bad = [...f.querySelectorAll('[aria-describedby]')].filter((el) => !check(el));
+    if (bad.length) { bad[0].focus(); return; }
+    if (f.company_url.value) { location.href = '/thank-you'; return; }
+    const d = Object.fromEntries(new FormData(f)); delete d.company_url;
+    d.consent = f.consent.checked; d.page = location.pathname; d.submitted_at = new Date().toISOString();
+    try { U.concat('referrer').forEach((k) => { d[k] = S.getItem(k) || ''; }); } catch (e) {}
+    if (f.dataset.mode === 'mailto') {
+      const L = { name: 'Name', email: 'Email', phone: 'Phone', company: 'Company', website: 'Website', service: 'Service', budget: 'Budget', message: 'Message' };
+      const body = Object.keys(L).filter((k) => d[k]).map((k) => `${L[k]}: ${d[k]}`).join('\n') + `\n\nPage: ${d.page}` + (d.utm_source ? `\nSource: ${d.utm_source} / ${d.utm_medium}` : '');
+      location.href = `mailto:${f.dataset.mailto}?subject=${encodeURIComponent('Website enquiry: ' + d.service)}&body=${encodeURIComponent(body)}`;
+      st.textContent = 'Your email app should now open with your message. Just press send.'; st.classList.replace('text-red-700', 'text-navy-800');
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'Sending…'; st.textContent = '';
+    try {
+      const r = await fetch(f.dataset.webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+      if (!r.ok) throw 0; location.href = '/thank-you';
+    } catch (e) { st.textContent = f.dataset.error; btn.disabled = false; btn.textContent = 'Send my enquiry'; }
+  });
+})();
+</script>

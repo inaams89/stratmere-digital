@@ -1,0 +1,15 @@
+---
+interface Props { sections: { h: string; p: string[] }[]; updated: string }
+const { sections, updated } = Astro.props;
+---
+<section class="section" aria-label="Policy">
+  <div class="container-x prose-w space-y-10">
+    <p class="text-sm">Last updated: {updated}</p>
+    {sections.map((s) => (
+      <div>
+        <h2 class="!text-2xl">{s.h}</h2>
+        {s.p.map((t) => <p class="mt-3" set:html={t} />)}
+      </div>
+    ))}
+  </div>
+</section>

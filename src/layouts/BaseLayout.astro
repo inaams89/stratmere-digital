@@ -1,0 +1,52 @@
+---
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import '@fontsource-variable/inter/wght.css';
+import '../styles/global.css';
+import SEO from '../components/seo/SEO.astro';
+import Schema from '../components/seo/Schema.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import CTABanner from '../components/sections/CTABanner.astro';
+import type { FAQ } from '../data/faqs';
+
+interface Props {
+  title: string; description: string; noindex?: boolean; ogImage?: string;
+  localBusiness?: boolean; breadcrumb?: string; faqs?: FAQ[]; schema?: Record<string, unknown>[];
+  cta?: boolean;
+}
+const { title, description, noindex, ogImage, localBusiness, breadcrumb, faqs, schema, cta = true } = Astro.props;
+const analytics = import.meta.env.PUBLIC_ANALYTICS_ID;
+---
+<!doctype html>
+<html lang="en-GB" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#01295F" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <SEO {title} {description} {noindex} {ogImage} />
+    <Schema {localBusiness} {breadcrumb} {faqs} extra={schema} />
+    {analytics && <script defer data-domain={analytics} src="https://plausible.io/js/script.js"></script>}
+    <script is:inline>document.documentElement.classList.remove('no-js')</script>
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-navy-800 focus:shadow-lg">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+      {cta && <CTABanner />}
+    </main>
+    <Footer />
+    <script is:inline>
+      (() => {
+        const els = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('is-visible')); return; }
+        const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+          if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+        }), { rootMargin: '0px 0px -8% 0px' });
+        els.forEach((e, i) => { e.style.transitionDelay = `${(i % 3) * 70}ms`; io.observe(e); });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PolicyPage from '../components/sections/PolicyPage.astro';
+const sections = [
+  { h: 'Do we use cookies?', p: ['No. This website does not set any cookies, so you won\'t see a cookie banner.'] },
+  { h: 'Session storage', p: ['If you arrive from one of our campaigns, your browser keeps the campaign tags from the link (such as utm_source) in session storage until you close the tab. This lets us see which campaign an enquiry came from. It is not shared with anyone else and is deleted when you close your browser tab.'] },
+  { h: 'Analytics', p: ['If we add website analytics in future, we will use a privacy-friendly tool that does not need cookies, or ask for your consent first, and we will update this page.'] },
+  { h: 'More information', p: ['See our <a class="text-blue-600 underline" href="/privacy">Privacy Policy</a> for how we handle personal data.'] },
+];
+---
+<BaseLayout title="Cookie Policy | Stratmere Digital" description="Stratmere Digital's website does not use cookies. Here's how we handle session storage and analytics." breadcrumb="Cookie Policy">
+  <section aria-labelledby="hero-heading" class="hero-bg on-navy">
+    <div class="container-x py-16 md:py-20"><h1 id="hero-heading" class="!text-white">Cookie Policy</h1></div>
+  </section>
+  <PolicyPage {sections} updated="2 December 2026" />
+</BaseLayout>
