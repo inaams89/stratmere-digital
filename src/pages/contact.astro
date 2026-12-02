@@ -46,7 +46,7 @@ const next = [
           <ul class="space-y-5">
             {has(site.email) && <li class="flex gap-4"><Icon name="mail" class="mt-1 shrink-0 text-blue-600" /><div><h3 class="!text-base">Email</h3><p><a class="text-blue-600 underline underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a></p></div></li>}
             {has(site.phone) && <li class="flex gap-4"><Icon name="phone" class="mt-1 shrink-0 text-blue-600" /><div><h3 class="!text-base">Phone</h3><p><a class="text-blue-600 underline underline-offset-4" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p></div></li>}
-            <li class="flex gap-4"><Icon name="pin" class="mt-1 shrink-0 text-blue-600" /><div><h3 class="!text-base">Where we are</h3><p>Based in Manchester, working with businesses across the UK.</p></div></li>
+            <li class="flex gap-4"><Icon name="pin" class="mt-1 shrink-0 text-blue-600" /><div><h3 class="!text-base">Where we are</h3><p>Based in Manchester, working with businesses across the UK.</p>{has(site.address) && <p class="mt-1">{site.address}, {site.locality} {site.postcode}</p>}</div></li>
             <li class="flex gap-4"><Icon name="clock" class="mt-1 shrink-0 text-blue-600" /><div><h3 class="!text-base">Hours</h3><p>{site.hoursLong}</p></div></li>
           </ul>
           {site.chatbotLive && <p class="mt-6 text-sm">Our AI assistant can answer quick questions out of hours.</p>}

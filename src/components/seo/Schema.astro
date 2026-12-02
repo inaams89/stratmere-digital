@@ -14,7 +14,7 @@ if (localBusiness) {
     '@type': 'ProfessionalService', '@id': `${site.url}/#business`, name: site.name, url: site.url,
     logo: `${site.url}/favicon.svg`, image: `${site.url}/og-default.png`,
     telephone: keep(site.phone), email: keep(site.email),
-    address: { '@type': 'PostalAddress', streetAddress: keep(site.address), addressLocality: site.locality, addressRegion: site.region, addressCountry: site.country },
+    address: { '@type': 'PostalAddress', streetAddress: keep(site.address), postalCode: keep(site.postcode), addressLocality: site.locality, addressRegion: site.region, addressCountry: site.country },
     areaServed: { '@type': 'Country', name: site.areaServed },
     openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '17:30' }],
     sameAs: site.socials.map((s) => s.href),

@@ -32,6 +32,7 @@ const company = [
         {has(site.phone) && <li><a class="hover:text-white" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>}
         {has(site.email) && <li><a class="hover:text-white" href={`mailto:${site.email}`}>{site.email}</a></li>}
         {!has(site.email) && <li><a class="hover:text-white" href="/contact">Send us a message</a></li>}
+        {has(site.address) && <li>{site.address}, {site.locality} {site.postcode}</li>}
         <li>Manchester, serving the whole UK</li>
         <li>{site.hours}</li>
       </ul>
