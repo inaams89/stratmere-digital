@@ -23,7 +23,7 @@ npm run preview
 
 The form on `/contact` POSTs JSON to `PUBLIC_N8N_WEBHOOK_URL` and redirects to `/thank-you` on a 2xx. Without JS it falls back to a normal form POST to the same URL.
 
-In n8n: add a **Webhook** node (POST, path `stratmere-lead`), set **Allowed Origins (CORS)** to `https://stratmeredigital.co.uk`, and use a **Respond to Webhook** node returning `200 {"ok":true}`. A honeypot field (`company_url`) silently drops bots.
+In n8n: add a **Webhook** node (POST, path `stratmere-lead`), set **Allowed Origins (CORS)** to `https://www.stratmeredigital.co.uk`, and use a **Respond to Webhook** node returning `200 {"ok":true}`. A honeypot field (`company_url`) silently drops bots.
 
 Example payload:
 
