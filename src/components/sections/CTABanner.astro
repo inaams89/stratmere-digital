@@ -1,0 +1,15 @@
+---
+import { site } from '../../data/site';
+---
+<section aria-labelledby="cta-heading" class="section bg-silver-100">
+  <div class="container-x">
+    <div class="hero-bg on-navy relative overflow-hidden rounded-3xl px-6 py-14 text-center md:px-16 md:py-20">
+      <h2 id="cta-heading" class="!text-white mx-auto max-w-2xl">Ready to get more from your website?</h2>
+      <p class="mx-auto mt-5 max-w-2xl text-lg text-blue-100">Book a free 30-minute call. We'll look at your site, your search visibility and your admin, and show you three quick wins. No obligation, no jargon.</p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a href="/contact" class="btn btn-primary">Book my free call</a>
+        <a href={`mailto:${site.email}`} class="text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">Or email {site.email}</a>
+      </div>
+    </div>
+  </div>
+</section>

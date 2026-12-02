@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+
+const values = [
+  { icon: 'heart', title: 'Honesty first', text: "We'll tell you what will genuinely help your business, even if it means a smaller invoice." },
+  { icon: 'zap', title: 'Speed matters', text: "Fast websites, fast replies, fast results. We don't keep you waiting." },
+  { icon: 'sparkles', title: 'Practical AI, not hype', text: 'We only automate what saves you real time or money, and we explain exactly how it works.' },
+  { icon: 'users', title: 'Partners, not suppliers', text: "Your growth is our growth. We're in it for the long term." },
+];
+const sectors = ['Trades and home services', 'Professional services (accountants, solicitors, consultants)', 'Health, beauty and wellness', 'Hospitality and local retail', 'E-commerce brands', 'B2B service companies'];
+---
+<BaseLayout
+  title="About Stratmere Digital | UK Web, SEO & AI Automation Agency"
+  description="Stratmere Digital is a UK agency helping small businesses grow with fast websites, local SEO and practical AI automation. Meet the team and our approach."
+  breadcrumb="About"
+>
+  <section aria-labelledby="hero-heading" class="hero-bg on-navy">
+    <div class="container-x py-20 md:py-24">
+      <p class="eyebrow mb-6">About us</p>
+      <h1 id="hero-heading" class="max-w-3xl !text-white">Helping UK businesses work smarter, not harder</h1>
+      <p class="mt-6 max-w-[60ch] text-lg text-blue-100 md:text-xl">We started Stratmere Digital because small businesses deserve the same digital tools as big companies, without the big-company price tag or the jargon.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="story-heading" class="section">
+    <div class="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+      <div><p class="eyebrow mb-4">Our story</p><h2 id="story-heading">Why we exist</h2></div>
+      <div class="prose-w space-y-5 text-lg reveal">
+        <p>Too many small business owners are stuck with slow, outdated websites, invisible on Google, and buried in admin that eats their evenings and weekends.</p>
+        <p>Meanwhile, the technology to fix all of that (fast modern websites, smart local SEO, and AI that can genuinely take work off your plate) has never been more accessible. It just needs someone to put it together properly.</p>
+        <p>That's what we do. Stratmere Digital brings web design, search marketing and AI automation under one roof, so your website brings in the enquiries, and your automations handle what happens next.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="founder-heading" class="section bg-silver-100">
+    <div class="container-x grid items-center gap-12 md:grid-cols-[320px_1fr]">
+      <!-- [PHOTO: founder headshot, square, 600×600]. Replace this placeholder with <Image> from astro:assets. -->
+      <div class="grid aspect-square w-full max-w-[320px] place-items-center rounded-3xl bg-navy-800 text-silver-300" role="img" aria-label="Founder photo coming soon">
+        <Icon name="users" size={64} />
+      </div>
+      <div>
+        <h2 id="founder-heading">Meet the founder</h2>
+        <p class="mt-5 font-heading text-xl font-bold text-navy-800">[FOUNDER NAME], Founder</p>
+        <p class="prose-w mt-3">[FOUNDER BIO: 2 to 3 sentences on background, experience and what drives you.]</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="values-heading" class="section">
+    <div class="container-x">
+      <SectionHeading id="values-heading" eyebrow="Our values" title="What we stand for" />
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {values.map((v) => (
+          <div class="card card-hover reveal">
+            <span class="grid h-12 w-12 place-items-center rounded-xl bg-blue-100 text-blue-600"><Icon name={v.icon} /></span>
+            <h3 class="mt-5">{v.title}</h3>
+            <p class="mt-2">{v.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="who-heading" class="section on-navy bg-navy-800">
+    <div class="container-x">
+      <SectionHeading id="who-heading" light title="Built for businesses like yours" intro="From our base in Manchester, we work with ambitious small and medium-sized businesses across the UK, including:" />
+      <ul class="flex flex-wrap gap-3">
+        {sectors.map((s) => <li class="rounded-full border border-white/25 bg-white/5 px-5 py-2.5 text-white">{s}</li>)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

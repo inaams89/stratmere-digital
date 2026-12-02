@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+import FAQ from '../components/sections/FAQ.astro';
+import { groups } from '../data/services';
+import { serviceFaqs } from '../data/faqs';
+import { site } from '../data/site';
+
+const itemList = {
+  '@type': 'ItemList',
+  itemListElement: groups.flatMap((g) => g.services).map((s, i) => ({
+    '@type': 'ListItem', position: i + 1,
+    item: { '@type': 'Service', name: s.title, description: s.body, url: `${site.url}/services#${s.id}`, provider: { '@id': `${site.url}/#organization` }, areaServed: { '@type': 'Country', name: 'United Kingdom' } },
+  })),
+};
+const icons: Record<string, string> = { build: 'layout', grow: 'trending', automate: 'bot', support: 'shield' };
+---
+<BaseLayout
+  title="Web Design, SEO, Ads & AI Automation Services | Stratmere Digital"
+  description="Explore our services for UK businesses: website design, landing pages, e-commerce, local SEO, Google Ads, AI chatbots, n8n workflow automation and care plans."
+  breadcrumb="Services"
+  faqs={serviceFaqs}
+  schema={[itemList]}
+>
+  <section aria-labelledby="hero-heading" class="hero-bg on-navy">
+    <div class="container-x py-20 md:py-24">
+      <p class="eyebrow mb-6">Our services</p>
+      <h1 id="hero-heading" class="max-w-3xl !text-white">Digital services that pay for themselves</h1>
+      <p class="mt-6 max-w-[60ch] text-lg text-blue-100 md:text-xl">Whether you need a new website, more local customers, or fewer hours lost to admin, we'll build the right mix for your business and budget.</p>
+      <nav aria-label="Jump to service" class="mt-10">
+        <ul class="flex flex-wrap gap-3">
+          {groups.map((g) => (
+            <li><a href={`#${g.id}`} class:list={['inline-flex min-h-11 items-center gap-2 rounded-full border px-5 font-semibold transition', g.featured ? 'border-red-600 bg-red-600 text-white hover:bg-red-700' : 'border-white/40 text-white hover:bg-white hover:text-navy-800']}><Icon name={icons[g.id]} size={18} />{g.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  {groups.map((g, gi) => (
+    <section id={g.id} aria-labelledby={`${g.id}-heading`} class:list={['section', g.featured ? 'on-navy bg-navy-800' : gi % 2 === 1 ? 'bg-silver-100' : '']}>
+      <div class="container-x">
+        <div class="mb-12 max-w-3xl reveal">
+          {g.featured && <span class="mb-5 inline-block rounded-full bg-red-600 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Most popular</span>}
+          <h2 id={`${g.id}-heading`} class:list={[g.featured && '!text-white']}>{g.heading}</h2>
+          <p class:list={['mt-5 text-lg', g.featured && 'text-blue-100']}>{g.intro}</p>
+        </div>
+        <div class:list={['grid gap-6', g.services.length === 2 ? 'md:grid-cols-2' : 'lg:grid-cols-3']}>
+          {g.services.map((s) => (
+            <article id={s.id} class:list={['reveal flex flex-col rounded-2xl p-8', g.featured ? 'border border-white/15 bg-white/[0.05]' : 'card card-hover']}>
+              <h3 class:list={[g.featured && '!text-white']}>{s.title}</h3>
+              <p class:list={['mt-3', g.featured && 'text-silver-300']}>{s.body}</p>
+              {s.listTitle && <p class="mt-5 font-semibold text-white">{s.listTitle}</p>}
+              <ul class="mt-4 space-y-2.5">
+                {s.bullets.map((b) => (
+                  <li class="flex gap-3"><Icon name="check" size={20} class={`mt-1 shrink-0 ${g.featured ? 'text-white' : 'text-blue-600'}`} /><span class:list={[g.featured && 'text-white']}>{b}</span></li>
+                ))}
+              </ul>
+              {s.note && <a href="/contact?service=automation" class="mt-6 inline-flex items-center gap-2 font-semibold text-white underline underline-offset-4">{s.note} <Icon name="arrow" size={18} /></a>}
+            </article>
+          ))}
+        </div>
+        {g.featured && (
+          <aside class="mt-10 flex gap-5 rounded-2xl border-l-4 border-red-600 bg-white p-7" aria-labelledby="data-safe">
+            <Icon name="shield" class="shrink-0 text-blue-600" size={28} />
+            <div>
+              <h3 id="data-safe" class="!text-xl">Is your data safe?</h3>
+              <p class="mt-2">We build every automation with UK GDPR in mind. Your data stays in tools you control, we only connect what's needed, and AI is never given access it doesn't need.</p>
+            </div>
+          </aside>
+        )}
+      </div>
+    </section>
+  ))}
+
+  <!-- Quote teaser (no prices) -->
+  <section aria-labelledby="quote-heading" class="section">
+    <div class="container-x">
+      <div class="card flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between md:p-12">
+        <div class="max-w-2xl">
+          <h2 id="quote-heading">A clear, fixed quote. No surprises.</h2>
+          <p class="mt-4 text-lg">Every business is different, so we quote based on what you actually need rather than forcing you into a package. No hidden extras, no long contracts. Book a free call and you'll have a fixed quote within 48 hours.</p>
+        </div>
+        <a href="/contact" class="btn btn-primary shrink-0">Get my free quote</a>
+      </div>
+    </div>
+  </section>
+
+  <FAQ title="Service questions" faqs={serviceFaqs} tinted />
+</BaseLayout>

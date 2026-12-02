@@ -1,0 +1,58 @@
+---
+import Logo from '../ui/Logo.astro';
+import Icon from '../ui/Icon.astro';
+import { nav } from '../../data/site';
+const path = Astro.url.pathname.replace(/\.html$/, '');
+---
+<header id="site-header" class="sticky top-0 z-50 bg-white/90 backdrop-blur-md transition-shadow">
+  <div class="rule-top h-[3px]"></div>
+  <div class="container-x flex h-[4.5rem] items-center justify-between gap-6">
+    <Logo />
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-8 text-[0.95rem] font-medium">
+        {nav.map((n) => (
+          <li><a href={n.href} class="py-2 text-navy-800 hover:text-blue-600" aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="/contact" class="btn btn-primary hidden sm:inline-flex !py-2.5 text-[0.95rem]">Book a free call</a>
+      <button id="nav-toggle" type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-navy-800 lg:hidden" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="sr-only">Open menu</span>
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+  <div id="mobile-nav" hidden class="fixed inset-0 z-50 flex flex-col bg-navy-900 on-navy lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="container-x flex h-[4.5rem] items-center justify-between">
+      <Logo light />
+      <button id="nav-close" type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-white">
+        <span class="sr-only">Close menu</span><Icon name="x" />
+      </button>
+    </div>
+    <nav aria-label="Mobile" class="container-x mt-6">
+      <ul class="flex flex-col gap-2">
+        {nav.map((n) => <li><a href={n.href} class="block py-3 font-heading text-2xl font-bold text-white">{n.label}</a></li>)}
+      </ul>
+      <a href="/contact" class="btn btn-primary mt-8 w-full">Book a free call</a>
+    </nav>
+  </div>
+</header>
+<script is:inline>
+(() => {
+  const h = document.getElementById('site-header'), t = document.getElementById('nav-toggle'), c = document.getElementById('nav-close'), p = document.getElementById('mobile-nav');
+  addEventListener('scroll', () => h.classList.toggle('shadow-md', scrollY > 8), { passive: true });
+  const f = () => [...p.querySelectorAll('a,button')];
+  const open = () => { p.hidden = false; t.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; c.focus(); };
+  const close = () => { p.hidden = true; t.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; t.focus(); };
+  t.addEventListener('click', open); c.addEventListener('click', close);
+  p.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (p.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') { const els = f(), a = els[0], z = els[els.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+  });
+})();
+</script>

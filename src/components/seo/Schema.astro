@@ -1,0 +1,35 @@
+---
+import { site, isPlaceholder } from '../../data/site';
+import type { FAQ } from '../../data/faqs';
+interface Props { localBusiness?: boolean; breadcrumb?: string; faqs?: FAQ[]; extra?: Record<string, unknown>[] }
+const { localBusiness = false, breadcrumb, faqs, extra = [] } = Astro.props;
+const keep = (v: string) => (isPlaceholder(v) ? undefined : v);
+const orgId = `${site.url}/#organization`;
+const graph: Record<string, unknown>[] = [
+  { '@type': 'Organization', '@id': orgId, name: site.name, url: site.url, logo: `${site.url}/favicon.svg`, email: keep(site.email), telephone: keep(site.phone), sameAs: site.socials.map((s) => s.href) },
+  { '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url, name: site.name, inLanguage: 'en-GB', publisher: { '@id': orgId } },
+];
+if (localBusiness) {
+  graph.push({
+    '@type': 'ProfessionalService', '@id': `${site.url}/#business`, name: site.name, url: site.url,
+    logo: `${site.url}/favicon.svg`, image: `${site.url}/og-default.png`,
+    telephone: keep(site.phone), email: keep(site.email),
+    address: { '@type': 'PostalAddress', streetAddress: keep(site.address), addressLocality: site.locality, addressRegion: site.region, addressCountry: site.country },
+    areaServed: { '@type': 'Country', name: site.areaServed },
+    openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '17:30' }],
+    sameAs: site.socials.map((s) => s.href),
+  });
+}
+if (breadcrumb) {
+  graph.push({ '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+    { '@type': 'ListItem', position: 2, name: breadcrumb, item: new URL(Astro.url.pathname.replace(/\.html$/, ''), site.url).href },
+  ] });
+}
+if (faqs?.length) {
+  graph.push({ '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+}
+graph.push(...extra);
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+---
+<script type="application/ld+json" set:html={json} />

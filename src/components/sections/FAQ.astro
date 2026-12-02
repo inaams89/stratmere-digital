@@ -1,0 +1,26 @@
+---
+import Icon from '../ui/Icon.astro';
+import type { FAQ } from '../../data/faqs';
+interface Props { title: string; faqs: FAQ[]; id?: string; tinted?: boolean }
+const { title, faqs, id = 'faq-heading', tinted = false } = Astro.props;
+---
+<section aria-labelledby={id} class:list={['section', tinted && 'bg-silver-100']}>
+  <div class="container-x grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+    <div>
+      <p class="eyebrow mb-4">FAQs</p>
+      <h2 id={id}>{title}</h2>
+      <p class="mt-5">Can't see your question? <a class="font-semibold text-blue-600 underline underline-offset-4" href="/contact">Ask us directly</a>.</p>
+    </div>
+    <div class="divide-y divide-silver-300 border-y border-silver-300">
+      {faqs.map((f) => (
+        <details class="group">
+          <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-6 py-5 font-heading text-lg font-bold text-navy-800">
+            {f.q}
+            <Icon name="plus" class="faq-icon shrink-0 text-blue-600 transition-transform" size={22} />
+          </summary>
+          <p class="prose-w pb-6">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+<BaseLayout title="Thank You | Stratmere Digital" description="Thanks for contacting Stratmere Digital. We'll be in touch within one working day." noindex cta={false}>
+  <section aria-labelledby="hero-heading" class="hero-bg on-navy">
+    <div class="container-x flex min-h-[60vh] flex-col items-start justify-center py-24">
+      <h1 id="hero-heading" class="!text-white">Thanks, we've got your message</h1>
+      <p class="mt-6 max-w-[60ch] text-lg text-blue-100">We'll be in touch within one working day. In the meantime, why not book your free call so we can hit the ground running?</p>
+      <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <a href={site.bookingUrl} class="btn btn-primary">Book my free call</a>
+        <a href="/" class="text-white underline underline-offset-4">Back to home</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

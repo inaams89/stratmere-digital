@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+const sections = ['Who we are', 'What data we collect', 'How we use it', 'Lawful basis', 'Retention', 'Your rights', 'ICO complaints', 'Contact'];
+---
+<BaseLayout title="Privacy Policy | Stratmere Digital" description="How Stratmere Digital handles personal data and cookies under UK GDPR and PECR." breadcrumb="Privacy Policy">
+  <section aria-labelledby="hero-heading" class="hero-bg on-navy">
+    <div class="container-x py-16 md:py-20"><h1 id="hero-heading" class="!text-white">Privacy Policy</h1></div>
+  </section>
+  <section class="section" aria-label="Policy">
+    <div class="container-x prose-w space-y-8">
+      <p class="rounded-xl border-l-4 border-red-600 bg-silver-100 p-5"><strong>Placeholder text.</strong> Have this policy reviewed by a qualified adviser before launch.</p>
+      {sections.map((s) => (
+        <div><h2 class="!text-2xl">{s}</h2><p class="mt-3">[Add details here.]{s === 'Contact' && ` Email ${site.email}.`}</p></div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

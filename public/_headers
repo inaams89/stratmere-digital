@@ -1,0 +1,10 @@
+# Cloudflare Pages headers. Update connect-src/form-action to your n8n domain.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.app.n8n.cloud https://plausible.io; form-action 'self' https://*.app.n8n.cloud; frame-ancestors 'none'; base-uri 'self'
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
