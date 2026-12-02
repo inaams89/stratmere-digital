@@ -4,7 +4,7 @@ export const site = {
   name: 'Stratmere Digital',
   legalName: 'Stratmere Digital Ltd',
   url: 'https://www.stratmeredigital.co.uk',
-  email: '[EMAIL]',
+  email: 'contact@stratmeredigital.co.uk',
   phone: '[PHONE]',
   address: '66 Brideoak Street',
   postcode: 'M8 0AB',
